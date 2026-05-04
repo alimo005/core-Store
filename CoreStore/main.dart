@@ -6,7 +6,7 @@ import 'cleaningProduct.dart';
 void main() {
   Store myStore = Store();
 
-  // --- بضاعة افتتاحية ---
+
   myStore.addInitialProduct(
     FoodProduct(
       id: 1,
@@ -15,7 +15,7 @@ void main() {
       quantity: 10,
       weight: 1.0,
       expiryDate: DateTime(2026, 12, 1),
-    ),
+    )
   );
 
   while (true) {
@@ -47,11 +47,11 @@ void main() {
         stdout.write("Enter the product name you want to buy/add: ");
         String name = stdin.readLineSync() ?? "";
 
-        // 1. نبحث أولاً هل المنتج موجود؟
+
         var existing = myStore.findProductByName(name);
 
         if (existing != null) {
-          // حالة المنتج موجود: فقط نطلب الكمية الجديدة
+       
           print(
             "Product '$name' already exists. Current quantity: ${existing.quantity}",
           );
@@ -59,11 +59,11 @@ void main() {
           int extraQty = int.tryParse(stdin.readLineSync() ?? "") ?? 0;
 
           if (extraQty > 0) {
-            existing.quantity += extraQty; // زيادة مباشرة
+            existing.quantity += extraQty; 
             print("Stock updated successfully!");
           }
         } else {
-          // حالة المنتج جديد: نطلب التفاصيل بناءً على النوع
+          
           print("\n--- New Product Detected ---");
           print("Choose category: (1) Food  (2) Cleaning");
           String type = stdin.readLineSync() ?? "";
@@ -76,14 +76,12 @@ void main() {
           int qty = int.tryParse(stdin.readLineSync() ?? "") ?? 0;
 
           if (type == '1') {
-            // تفاصيل خاصة بمنتجات الطعام
             print("Enter Weight (kg):");
             double weight = double.tryParse(stdin.readLineSync() ?? "") ?? 0.0;
             print("Enter Expiry Date (YYYY-MM-DD):");
             DateTime exp =
                 DateTime.tryParse(stdin.readLineSync() ?? "") ?? DateTime.now();
 
-            // نرسل الكائن جاهزاً للمخزن
             myStore.addFoodProduct(
               FoodProduct(
                 id: id,
@@ -95,7 +93,6 @@ void main() {
               ),
             );
           } else if (type == '2') {
-            // تفاصيل خاصة بمنتجات التنظيف
             myStore.addCleaningProduct(
               CleaningProduct(id: id, name: name, price: price, quantity: qty),
             );
@@ -105,7 +102,7 @@ void main() {
         }
         break;
 
-      case '4': // مثال على البيع بدون تكرار
+      case '4': 
         stdout.write("Enter product name to sell: ");
         String name = stdin.readLineSync() ?? "";
         var p = myStore.findProductByName(name);
@@ -125,11 +122,9 @@ void main() {
 
       case '5':
         print("\n--- Starting Expiry Date Check ---");
-        // استدعاء الدالة التي كتبناها في كلاس Store
         myStore.removeExpiredProducts();
         break;
 
-      // ... يمكنك إكمال باقي الحالات بنفس النمط
     }
   }
 }
