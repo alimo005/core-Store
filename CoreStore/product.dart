@@ -1,17 +1,31 @@
 abstract class Product {
-  Product(this._id, this._name, this._price, this._quantity);
+  // Constructor
+  Product({
+    required int id,
+    required String name,
+    required double price,
+    required int quantity,
+  }) {
+    this.id = id;
+    this.name = name;
+    this.price = price;
+    this.quantity = quantity;
+  }
 
   // Properties
-
-  int _id;
-  String _name;
-  double _price;
-  int _quantity;
+  int? _id;
+  String? _name;
+  double? _price;
+  int? _quantity;
 
   // Setters
 
   set id(int id) {
-    this._id = id;
+    if (id < 1) {
+      print("Wrong entry , The ID number must be greater than 1");
+    } else {
+      this._id = id;
+    }
   }
 
   set name(String name) {
@@ -19,7 +33,11 @@ abstract class Product {
   }
 
   set price(double price) {
-    this._price = price;
+    if (price < 1) {
+      print("Incorrect entry; the product price is at least 1 dollar");
+    } else {
+      this._price = price;
+    }
   }
 
   set quantity(int quantity) {
@@ -28,26 +46,22 @@ abstract class Product {
 
   // Getters
 
-  int get id => this._id;
+  int get id => this._id!;
 
-  String get name => this._name;
+  String get name => this._name!;
 
-  double get price => this._price;
+  double get price => this._price!;
 
-  int get quantity => this._quantity;
+  int get quantity => this._quantity!;
 
   // Methods
 
   void displayDetails() {
-    print(
-      "==============================================================================\n",
-    );
+    print("=" * 60);
     print("Product Details \n");
     print(
       " id : $id || name : $name || Price : $price || quantity : $quantity",
     );
-    print(
-      "==============================================================================\n",
-    );
+    print("=" * 60);
   }
 }
